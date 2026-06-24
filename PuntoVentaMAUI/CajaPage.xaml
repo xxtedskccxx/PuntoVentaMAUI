@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PuntoVentaMAUI.CajaPage"
+             Title="Caja Registradora">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="Punto de Venta" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
+
+            <Frame BackgroundColor="#e0eaf5" Padding="15" CornerRadius="10">
+                <Grid ColumnDefinitions="*, 80" RowDefinitions="Auto, Auto" RowSpacing="10" ColumnSpacing="10">
+                    <Picker x:Name="pckProductos" Title="Selecciona un producto..." Grid.Row="0" Grid.Column="0" ItemDisplayBinding="{Binding Nombre}" />
+                    <Entry x:Name="txtCantidad" Placeholder="Cant." Keyboard="Numeric" Text="1" Grid.Row="0" Grid.Column="1" />
+
+                    <Button Text="Agregar al Carrito" Clicked="OnAgregarCarritoClicked" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" BackgroundColor="#007bff" TextColor="White" FontAttributes="Bold" />
+                </Grid>
+            </Frame>
+
+            <Label Text="Carrito de Compras" FontSize="20" FontAttributes="Bold" />
+            <CollectionView x:Name="CarritoCollection" HeightRequest="250">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,5" Padding="10" CornerRadius="8" BackgroundColor="#f1f1f1">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <VerticalStackLayout Grid.Column="0">
+                                    <Label Text="{Binding NombreProducto}" FontSize="16" FontAttributes="Bold" TextColor="Black"/>
+                                    <Label Text="{Binding Cantidad, StringFormat='{0} unidades'}" TextColor="Gray" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding SubTotal, StringFormat='RD$ {0:F2}'}" FontSize="16" FontAttributes="Bold" TextColor="DarkGreen" VerticalOptions="Center" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label x:Name="lblTotal" Text="Total: RD$ 0.00" FontSize="24" FontAttributes="Bold" HorizontalOptions="End" TextColor="DarkRed" />
+            <Button Text="Cobrar Venta" Clicked="OnCobrarClicked" BackgroundColor="#28a745" TextColor="White" FontAttributes="Bold" HeightRequest="50" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
